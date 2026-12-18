@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f8f7">
+    <meta name="description" content="PharmaCare — ishonchli dori vositalari va dorixona ma'lumotlari.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230d9488'/%3E%3Cpath fill='%23fff' d='M27 13h10v14h14v10H37v14H27V37H13V27h14z'/%3E%3C/svg%3E">
+    <title>PharmaCare — Zamonaviy Dorixona</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <div class="app-shell">
+        <header class="topbar" id="topbar">
+            <a class="brand" href="#" aria-label="PharmaCare bosh sahifa">
+                <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+                <span class="brand-copy"><strong>PharmaCare</strong><small>Zamonaviy dorixona</small></span>
+            </a>
+            <div class="header-right" id="userHeader" hidden>
+                <a class="header-phone" href="tel:+998888833143" aria-label="Telefon qilish: +998 88 883 31 43">
+                    <span class="phone-icon" aria-hidden="true">⌕</span><span><small>Maslahat va
+                            buyurtma</small><strong>88 883 31 43</strong></span>
+                </a>
+                <button class="button button-quiet button-small" id="switchRoleBtn" type="button">Chiqish / Rolni
+                    almashtirish</button>
+            </div>
+            <div class="header-right" id="adminHeader" hidden>
+                <span class="admin-badge"><span class="status-dot"></span> Administrator</span>
+                <button class="button button-quiet button-small" id="settingsBtn" type="button"><span
+                        aria-hidden="true">⚙</span> Admin sozlamalari</button>
+                <button class="button button-outline button-small" id="adminLogoutBtn" type="button">Chiqish</button>
+            </div>
+        </header>
+
+        <main>
+            <section class="catalog-view" id="catalogView" hidden>
+                <div class="hero-section">
+                    <div class="hero-copy">
+                        <span class="eyebrow"><span class="eyebrow-dot"></span> Sog'lig'ingiz — bizning
+                            e'tiborimizda</span>
+                        <h1>Sog'liq uchun <span>ishonchli tanlov.</span></h1>
+                        <p>Kerakli dori vositasini toping, ma'lumotlarini ko'ring va biz bilan bog'laning.</p>
+                        <div class="hero-points"><span><i>✓</i> Tekshirilgan mahsulotlar</span><span><i>✓</i> Mutaxassis
+                                bilan aloqa</span></div>
+                    </div>
+                    <div class="hero-art" aria-hidden="true">
+                        <div class="hero-orbit orbit-one"></div>
+                        <div class="hero-orbit orbit-two"></div>
+                        <div class="hero-cross">+</div>
+                        <div class="hero-pill pill-one"></div>
+                        <div class="hero-pill pill-two"></div>
+                        <div class="hero-glass"><span class="glass-symbol">✚</span><span
+                                class="glass-label">Sog'liq<br><b>birinchi o'rinda</b></span></div>
+                        <div class="hero-spark spark-one">✦</div>
+                        <div class="hero-spark spark-two">✦</div>
+                    </div>
+                </div>
+
+                <section class="catalog-section" aria-labelledby="catalogTitle">
+                    <div class="section-heading">
+                        <div><span class="eyebrow">PHARMACARE KATALOGI</span>
+                            <h2 id="catalogTitle">Dori vositalari</h2>
+                            <p>O'zingizga kerakli mahsulotni toping</p>
+                        </div>
+                        <div class="catalog-count"><span class="count-icon" aria-hidden="true">✚</span><span><strong
+                                    id="medicineCount">0</strong><small>mahsulot</small></span></div>
+                    </div>
+                    <div class="catalog-controls">
+                        <label class="search-box" for="searchInput"><span class="search-icon"
+                                aria-hidden="true"></span><input id="searchInput" type="search"
+                                placeholder="Dori nomi yoki kategoriyani qidiring..."
+                                autocomplete="off"><kbd>⌕</kbd></label>
+                        <div class="filter-list" id="filterList" aria-label="Kategoriyalar"></div>
+                    </div>
+                    <div class="medicine-grid" id="medicineGrid" aria-live="polite"></div>
+                    <div class="empty-state" id="emptyState" hidden><span class="empty-icon">⌕</span>
+                        <h3>Hech narsa topilmadi</h3>
+                        <p>Qidiruv so'zini o'zgartirib ko'ring yoki boshqa kategoriyani tanlang.</p>
+                    </div>
+                </section>
+                <section class="contact-strip">
+                    <div class="contact-mark" aria-hidden="true">✚</div>
+                    <div><strong>Savollaringiz bormi?</strong>
+                        <p>Mutaxassisimiz bilan bog'laning — sizga yordam beramiz.</p>
+                    </div><a class="button button-primary" href="tel:+998888833143"><span aria-hidden="true">↗</span> 88
+                        883 31 43</a>
+                </section>
+            </section>
+
+            <section class="admin-view" id="adminView" hidden>
+                <div class="admin-welcome">
+                    <div><span class="eyebrow"><span class="eyebrow-dot"></span> BOSHQARUV PANELI</span>
+                        <h1>Dorilar <span>nazoratda.</span></h1>
+                        <p>Katalogingizni boshqaring va mahsulot ma'lumotlarini yangilang.</p>
+                    </div><button class="button button-primary add-medicine-btn" id="addMedicineBtn" type="button"><span
+                            class="plus-icon">+</span> Yangi dori qo'shish</button>
+                </div>
+                <div class="admin-stats">
+                    <article class="stat-card"><span class="stat-icon stat-teal">✚</span>
+                        <div><small>Jami dorilar</small><strong id="adminTotal">0</strong></div>
+                    </article>
+                    <article class="stat-card"><span class="stat-icon stat-green">✓</span>
+                        <div><small>Mavjud</small><strong id="adminAvailable">0</strong></div>
+                    </article>
+                    <article class="stat-card"><span class="stat-icon stat-orange">⌛</span>
+                        <div><small>Tugagan</small><strong id="adminOutOfStock">0</strong></div>
+                    </article>
+                </div>
+                <section class="admin-inventory" aria-labelledby="inventoryTitle">
+                    <div class="inventory-heading">
+                        <div>
+                            <h2 id="inventoryTitle">Dori vositalari</h2>
+                            <p>Katalogdagi barcha mahsulotlar</p>
+                        </div><span class="inventory-total" id="inventoryTotal">0 ta mahsulot</span>
+                    </div>
+                    <div class="inventory-list" id="inventoryList"></div>
+                </section>
+            </section>
+        </main>
+        <footer class="site-footer"><span>© <span id="currentYear"></span> PharmaCare</span><span>Sog'lig'ingizga
+                g'amxo'rlik bilan <b>♥</b></span></footer>
+    </div>
+
+    <a class="floating-call" id="floatingCall" href="tel:+998888833143"
+        aria-label="PharmaCare'ga qo'ng'iroq qiling: 88 883 31 43" hidden><span class="call-ripple"></span><span
+            class="call-glyph" aria-hidden="true">☎</span></a>
+
+    <div class="screen-overlay role-overlay" id="roleScreen" aria-modal="true" role="dialog"
+        aria-labelledby="roleTitle">
+        <div class="role-card">
+            <div class="role-brand"><span class="brand-mark brand-mark-large"
+                    aria-hidden="true"><span></span><span></span></span><span>PharmaCare<small>Zamonaviy
+                        dorixona</small></span></div>
+            <span class="eyebrow role-eyebrow"><span class="eyebrow-dot"></span> SOG'LIQ UCHUN ISHONCHLI HAMKOR</span>
+            <h1 id="roleTitle">Xush kelibsiz!</h1>
+            <p class="role-intro">Davom etish uchun o'z rolingizni tanlang.</p>
+            <div class="role-actions"><button class="role-choice role-admin" id="chooseAdminBtn" type="button"><span
+                        class="role-choice-icon">♙</span><span><strong>Admin bo'lib kirish</strong><small>Katalogni
+                            boshqarish</small></span><span class="role-arrow">→</span></button><button
+                    class="role-choice role-user" id="chooseUserBtn" type="button"><span
+                        class="role-choice-icon">✚</span><span><strong>Foydalanuvchi bo'lib kirish</strong><small>Dori
+                            vositalarini ko'rish</small></span><span class="role-arrow">→</span></button></div>
+            <div class="role-footer"><span class="secure-icon">⌑</span> Ma'lumotlaringiz xavfsiz saqlanadi</div>
+        </div>
+        <div class="role-decor decor-a"></div>
+        <div class="role-decor decor-b"></div>
+    </div>
+
+    <div class="screen-overlay" id="loginOverlay" aria-modal="true" role="dialog" aria-labelledby="loginTitle" hidden>
+        <form class="dialog-card login-card" id="loginForm" novalidate>
+            <button class="icon-button dialog-close" id="loginBackBtn" type="button" aria-label="Orqaga">←</button>
+            <div class="dialog-symbol">♙</div><span class="eyebrow centered-eyebrow">ADMINISTRATOR KIRISHI</span>
+            <h2 id="loginTitle">Xush kelibsiz, admin</h2>
+            <p class="dialog-subtitle">Boshqaruv paneliga kirish uchun ma'lumotlaringizni kiriting.</p>
+            <label class="field-label" for="loginName">Login</label><input class="text-field" id="loginName"
+                name="login" type="text" placeholder="Admin logini" autocomplete="username" required>
+            <label class="field-label" for="loginPassword">Parol</label>
+            <div class="password-wrap"><input class="text-field" id="loginPassword" name="password" type="password"
+                    placeholder="Parolingizni kiriting" autocomplete="current-password" required><button
+                    class="password-toggle" type="button" data-toggle-password="loginPassword"
+                    aria-label="Parolni ko'rsatish">◉</button></div>
+            <p class="form-error" id="loginError" role="alert" aria-live="polite"></p><button
+                class="button button-primary button-full" type="submit">Tizimga kirish <span>→</span></button>
+            <p class="login-hint">Boshlang'ich login: <strong>admin</strong> · parol: <strong>SSSS0000</strong></p>
+        </form>
+    </div>
+
+    <div class="screen-overlay" id="medicineModal" aria-modal="true" role="dialog" aria-labelledby="medicineModalTitle"
+        hidden>
+        <div class="dialog-card medicine-detail-card"><button class="icon-button dialog-close" data-close-modal
+                aria-label="Yopish" type="button">×</button>
+            <div id="medicineDetailContent"></div>
+        </div>
+    </div>
+
+    <div class="screen-overlay" id="medicineFormModal" aria-modal="true" role="dialog"
+        aria-labelledby="medicineFormTitle" hidden>
+        <form class="dialog-card medicine-form-card" id="medicineForm" novalidate><button
+                class="icon-button dialog-close" data-close-modal aria-label="Yopish" type="button">×</button>
+            <div class="form-heading"><span class="dialog-symbol">✚</span>
+                <div><span class="eyebrow">KATALOG BOSHQARUVI</span>
+                    <h2 id="medicineFormTitle">Yangi dori qo'shish</h2>
+                    <p class="dialog-subtitle">Mahsulot haqida to'liq ma'lumot kiriting.</p>
+                </div>
+            </div><input id="medicineId" type="hidden">
+            <div class="form-grid"><label class="field-group"><span class="field-label">Dori nomi <b>*</b></span><input
+                        class="text-field" name="name" type="text" placeholder="Masalan: Paratsetamol" required
+                        maxlength="80"></label><label class="field-group"><span class="field-label">Kategoriya
+                        <b>*</b></span><input class="text-field" name="category" type="text"
+                        placeholder="Masalan: Og'riq qoldiruvchi" required maxlength="50"></label><label
+                    class="field-group"><span class="field-label">Narxi (so'm) <b>*</b></span><input class="text-field"
+                        name="price" type="number" placeholder="25000" min="0" step="1" required></label><label
+                    class="field-group"><span class="field-label">Qadoq / hajmi</span><input class="text-field"
+                        name="package" type="text" placeholder="Masalan: 10 tabletka" maxlength="60"></label><label
+                    class="field-group form-span"><span class="field-label">Tarkibi</span><input class="text-field"
+                        name="composition" type="text" placeholder="Asosiy faol modda va tarkibi"
+                        maxlength="180"></label><label class="field-group form-span"><span
+                        class="field-label">Qo'llanilishi (xususiyatlari)</span><textarea class="text-field text-area"
+                        name="usage" placeholder="Dori vositasi haqida qisqacha ma'lumot" rows="3"
+                        maxlength="500"></textarea></label><label class="field-group"><span
+                        class="field-label">Mavjudligi</span><select class="text-field" name="availability">
+                        <option value="available">Mavjud</option>
+                        <option value="out">Tugagan</option>
+                    </select></label><label class="field-group"><span class="field-label">Rasm URL <span
+                            class="optional-label">ixtiyoriy</span></span><input class="text-field" name="image"
+                        type="url" placeholder="https://..." maxlength="500"></label></div>
+            <p class="form-error" id="medicineFormError" role="alert" aria-live="polite"></p>
+            <div class="form-actions"><button class="button button-quiet" data-close-modal type="button">Bekor
+                    qilish</button><button class="button button-primary" type="submit" id="saveMedicineBtn">Saqlash
+                    <span>→</span></button></div>
+        </form>
+    </div>
+
+    <div class="screen-overlay" id="settingsModal" aria-modal="true" role="dialog" aria-labelledby="settingsTitle"
+        hidden>
+        <form class="dialog-card settings-card" id="settingsForm" novalidate><button class="icon-button dialog-close"
+                data-close-modal aria-label="Yopish" type="button">×</button>
+            <div class="dialog-symbol">⚙</div><span class="eyebrow centered-eyebrow">XAVFSIZLIK</span>
+            <h2 id="settingsTitle">Admin sozlamalari</h2>
+            <p class="dialog-subtitle">Login va parolni yangilash uchun joriy parolni tasdiqlang.</p><label
+                class="field-label" for="currentAdminPassword">Joriy parol</label>
+            <div class="password-wrap"><input class="text-field" id="currentAdminPassword" name="currentPassword"
+                    type="password" autocomplete="current-password" required><button class="password-toggle"
+                    type="button" data-toggle-password="currentAdminPassword" aria-label="Parolni ko'rsatish">◉</button>
+            </div>
+            <div class="settings-divider"><span>YANGI MA'LUMOTLAR</span></div><label class="field-label"
+                for="newAdminLogin">Yangi login</label><input class="text-field" id="newAdminLogin" name="newLogin"
+                type="text" autocomplete="username" maxlength="50" required><label class="field-label"
+                for="newAdminPassword">Yangi parol</label>
+            <div class="password-wrap"><input class="text-field" id="newAdminPassword" name="newPassword"
+                    type="password" placeholder="Kamida 8 ta belgi" autocomplete="new-password" minlength="8"
+                    required><button class="password-toggle" type="button" data-toggle-password="newAdminPassword"
+                    aria-label="Parolni ko'rsatish">◉</button></div>
+            <p class="form-error" id="settingsError" role="alert" aria-live="polite"></p>
+            <div class="form-actions"><button class="button button-quiet" data-close-modal type="button">Bekor
+                    qilish</button><button class="button button-primary" type="submit">Saqlash <span>→</span></button>
+            </div>
+        </form>
+    </div>
+
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+</body>
+
+</html>
